@@ -4,14 +4,14 @@
   <img src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular">
   <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white" alt="Sass">
-  <img src="https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoft-azure&logoColor=white" alt="Azure">
+  <img src="https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white" alt="GitHub Pages">
 </p>
 
 This repository hosts **CodeHub**, a personal developer portfolio meticulously crafted by Ariel Marcelo. It serves as a dynamic showcase of my technical skills, professional experience, and impactful projects, designed to provide a comprehensive overview of my capabilities to potential employers and collaborators.
 
 ## ✨ Live Demo
 
-Explore the live application: [https://calm-beach-04c94340f.4.azurestaticapps.net](https://calm-beach-04c94340f.4.azurestaticapps.net)
+Explore the live application: [https://ariel-marcelo.github.io/CodeHub/](https://ariel-marcelo.github.io/CodeHub/)
 
 ## 🚀 Features
 
@@ -105,7 +105,7 @@ The build artifacts will be stored in the `dist/` directory.
 
 ## ☁️ Deployment
 
-This application is deployed as an Azure Static Web App, leveraging continuous deployment pipelines for efficient updates.
+This application is deployed on GitHub Pages via GitHub Actions, automatically building and publishing updates on every push to `master`.
 
 ## 🤝 Connect with Me
 
