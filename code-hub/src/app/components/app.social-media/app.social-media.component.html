@@ -2,19 +2,20 @@
   <div class="sidebar-header">
     <div class="profile-section">
       <img
-        src="https://avatars.githubusercontent.com/u/55715664?v=4"
-        alt="Profile"
+        [src]="profile.avatar || './assets/img/image_not_found.jpg'"
+        [alt]="profile.name"
         class="profile-image"
         onerror="this.src='./assets/img/image_not_found.jpg'"
       />
-      <h1>Ariel Pillajo</h1>
-      <p>Full Stack Developer</p>
+      <h1>{{profile.name}}</h1>
+      <p *ngIf="profile.role">{{profile.role}}</p>
     </div>
 
     <div class="social-links">
       <a *ngFor="let link of socialLinks"
          [href]="link.url"
          target="_blank"
+         rel="noopener noreferrer"
          [class]="link.icon">
       </a>
     </div>

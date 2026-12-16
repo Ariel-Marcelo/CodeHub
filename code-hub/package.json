@@ -3,9 +3,14 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "generate:data": "node scripts/generate-portfolio.mjs",
+    "prestart": "npm run generate:data",
     "start": "ng serve",
+    "prebuild": "npm run generate:data",
     "build": "ng build",
+    "prewatch": "npm run generate:data",
     "watch": "ng build --watch --configuration development",
+    "pretest": "npm run generate:data",
     "test": "ng test"
   },
   "private": true,

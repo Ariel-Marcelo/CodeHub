@@ -1,10 +1,12 @@
-<div class="section">
+<div class="section" id="experience">
   <h2 class="section-title">Experience</h2>
   <div class="experience-timeline">
     <div class="experience-item" *ngFor="let exp of experiences">
       <h3>{{exp.role}}</h3>
-      <p class="company-period">{{exp.company}} | {{exp.period}}</p>
-      <ul class="achievements">
+      <p class="company-period" *ngIf="exp.company || exp.period">
+        {{exp.company}}<ng-container *ngIf="exp.company && exp.period"> | </ng-container>{{exp.period}}
+      </p>
+      <ul class="achievements" *ngIf="exp.achievements.length > 0">
         <li *ngFor="let achievement of exp.achievements">
           {{achievement}}
         </li>

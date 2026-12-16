@@ -103,6 +103,10 @@ ng build
 
 The build artifacts will be stored in the `dist/` directory.
 
+## 📝 Content Management
+
+Portfolio content (profile, bio, skills, projects, and experience) is maintained in [`PORTFOLIO.md`](./PORTFOLIO.md) at the repository root, with automatic fallback to `README.md` if `PORTFOLIO.md` is not present. Before `npm start`, `npm run build`, `npm run watch`, or `npm test`, `npm run generate:data` automatically compiles the Markdown file into `code-hub/src/app/shared/generated/portfolio.json`.
+
 ## ☁️ Deployment
 
 This application is deployed on GitHub Pages via GitHub Actions, automatically building and publishing updates on every push to `master`.

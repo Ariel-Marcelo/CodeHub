@@ -1,8 +1,6 @@
-import {SocialLink} from "../model/SocialLink";
+import { SocialLink } from '../model/SocialLink';
+import portfolioData from './portfolio-data';
 
-const socialLinks: SocialLink[] = [
-  { name: 'Github', url: 'https://github.com/Ariel-Marcelo' },
-  { name: 'Linkedin', url: 'https://www.linkedin.com/in/ariel-marcelo-pillajo-pijal-822092219/' },
-];
+const socialLinks: SocialLink[] = portfolioData.socialLinks;
 
 export default socialLinks;

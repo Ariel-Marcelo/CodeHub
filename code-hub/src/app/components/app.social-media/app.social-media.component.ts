@@ -1,12 +1,12 @@
-import {Component, HostListener, Input} from '@angular/core';
-import {NgFor, NgClass} from "@angular/common";
-import SocialLinks from "../../shared/data/SocialLinks";
-import Sections from "../../shared/constants/Sections"
+import { Component, Input } from '@angular/core';
+import { NgFor, NgClass, NgIf } from '@angular/common';
+import portfolioData from '../../shared/data/portfolio-data';
+import Sections from '../../shared/constants/Sections';
 
 @Component({
   selector: 'app-social-media',
   standalone: true,
-  imports: [NgFor, NgClass],
+  imports: [NgFor, NgClass, NgIf],
   templateUrl: './app.social-media.component.html',
   styleUrl: './app.social-media.component.sass'
 })
@@ -16,9 +16,22 @@ export class AppSocialMediaComponent {
 
   protected readonly Sections = Sections;
 
-  socialLinks = SocialLinks.map(link => ({
-    ...link,
-    icon: `fab fa-${link.name.toLowerCase()}`
-  }));
+  profile = portfolioData.profile;
+
+  socialLinks = portfolioData.socialLinks.map(link => {
+    const normalized = link.name.toLowerCase();
+    const icon =
+      link.icon ||
+      (normalized === 'email' || normalized === 'mail'
+        ? 'fas fa-envelope'
+        : normalized === 'website' || normalized === 'web'
+          ? 'fas fa-globe'
+          : `fab fa-${normalized}`);
+
+    return {
+      ...link,
+      icon
+    };
+  });
 
 }
