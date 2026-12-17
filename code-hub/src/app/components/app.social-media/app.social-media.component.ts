@@ -1,12 +1,11 @@
 import { Component, Input } from '@angular/core';
-import { NgFor, NgClass, NgIf } from '@angular/common';
 import portfolioData from '../../shared/data/portfolio-data';
 import Sections from '../../shared/constants/Sections';
 
 @Component({
   selector: 'app-social-media',
   standalone: true,
-  imports: [NgFor, NgClass, NgIf],
+  imports: [],
   templateUrl: './app.social-media.component.html',
   styleUrl: './app.social-media.component.sass'
 })

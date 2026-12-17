@@ -1,15 +1,24 @@
 <div class="section" id="about">
   <h2 class="section-title">About Me</h2>
   <div class="about-text">
-    <p *ngIf="about.description">{{about.description}}</p>
-    <div class="skills-list" *ngIf="about.skills.length > 0">
-      <h3>Skills</h3>
-      <ul>
-        <li *ngFor="let skill of about.skills">
-          <ng-container *ngIf="skill.category; else plainSkill">{{skill.category}}: {{skill.items}}</ng-container>
-          <ng-template #plainSkill>{{skill.items}}</ng-template>
-        </li>
-      </ul>
-    </div>
+    @if (about.description) {
+      <p>{{ about.description }}</p>
+    }
+    @if (about.skills.length > 0) {
+      <div class="skills-list">
+        <h3>Skills</h3>
+        <ul>
+          @for (skill of about.skills; track skill.category || $index) {
+            <li>
+              @if (skill.category) {
+                {{ skill.category }}: {{ skill.items }}
+              } @else {
+                {{ skill.items }}
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    }
   </div>
 </div>

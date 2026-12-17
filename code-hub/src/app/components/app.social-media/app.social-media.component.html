@@ -7,26 +7,31 @@
         class="profile-image"
         onerror="this.src='./assets/img/image_not_found.jpg'"
       />
-      <h1>{{profile.name}}</h1>
-      <p *ngIf="profile.role">{{profile.role}}</p>
+      <h1>{{ profile.name }}</h1>
+      @if (profile.role) {
+        <p>{{ profile.role }}</p>
+      }
     </div>
 
     <div class="social-links">
-      <a *ngFor="let link of socialLinks"
-         [href]="link.url"
-         target="_blank"
-         rel="noopener noreferrer"
-         [class]="link.icon">
-      </a>
+      @for (link of socialLinks; track link.url) {
+        <a
+          [href]="link.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          [class]="link.icon">
+        </a>
+      }
     </div>
 
     <nav class="nav-links">
-      <div *ngFor="let section of Sections"
-           class="nav-item"
-           [ngClass]="{ 'active': currentSection === section.id }"
-      >
-        <a [href]="'#' + section.id">{{section.name}}</a>
-      </div>
+      @for (section of Sections; track section.id) {
+        <div
+          class="nav-item"
+          [class.active]="currentSection === section.id">
+          <a [href]="'#' + section.id">{{ section.name }}</a>
+        </div>
+      }
     </nav>
   </div>
 </aside>

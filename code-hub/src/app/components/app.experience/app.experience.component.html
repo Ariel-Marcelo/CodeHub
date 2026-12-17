@@ -1,16 +1,24 @@
 <div class="section" id="experience">
   <h2 class="section-title">Experience</h2>
   <div class="experience-timeline">
-    <div class="experience-item" *ngFor="let exp of experiences">
-      <h3>{{exp.role}}</h3>
-      <p class="company-period" *ngIf="exp.company || exp.period">
-        {{exp.company}}<ng-container *ngIf="exp.company && exp.period"> | </ng-container>{{exp.period}}
-      </p>
-      <ul class="achievements" *ngIf="exp.achievements.length > 0">
-        <li *ngFor="let achievement of exp.achievements">
-          {{achievement}}
-        </li>
-      </ul>
-    </div>
+    @for (exp of experiences; track exp.company + '-' + exp.period + '-' + exp.role) {
+      <div class="experience-item">
+        <h3>{{ exp.role }}</h3>
+        @if (exp.company || exp.period) {
+          <p class="company-period">
+            {{ exp.company }}@if (exp.company && exp.period) { | }{{ exp.period }}
+          </p>
+        }
+        @if (exp.achievements.length > 0) {
+          <ul class="achievements">
+            @for (achievement of exp.achievements; track $index) {
+              <li>{{ achievement }}</li>
+            }
+          </ul>
+        }
+      </div>
+    } @empty {
+      <p>No experience entries available yet.</p>
+    }
   </div>
 </div>

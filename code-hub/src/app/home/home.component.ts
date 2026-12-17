@@ -3,7 +3,6 @@ import { AppAboutComponent } from "../components/app.about/app.about.component";
 import { AppProyectComponent } from "../components/app.proyect/app.proyect.component";
 import { AppSocialMediaComponent } from "../components/app.social-media/app.social-media.component";
 import { AppExperienceComponent} from "../components/app.experience/app.experience.component";
-import { NgIf } from "@angular/common";
 import Sections from '../shared/constants/Sections';
 import { debounceTime, fromEvent } from "rxjs";
 
@@ -14,8 +13,7 @@ import { debounceTime, fromEvent } from "rxjs";
     AppAboutComponent,
     AppExperienceComponent,
     AppProyectComponent,
-    AppSocialMediaComponent,
-    NgIf
+    AppSocialMediaComponent
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.sass'
