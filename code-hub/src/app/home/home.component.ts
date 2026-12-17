@@ -1,10 +1,18 @@
-import {Component, AfterViewInit, ElementRef, ViewChild, OnInit } from '@angular/core';
-import { AppAboutComponent } from "../components/app.about/app.about.component";
-import { AppProyectComponent } from "../components/app.proyect/app.proyect.component";
-import { AppSocialMediaComponent } from "../components/app.social-media/app.social-media.component";
-import { AppExperienceComponent} from "../components/app.experience/app.experience.component";
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  signal,
+  viewChild
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { debounceTime, fromEvent } from 'rxjs';
+import { AppAboutComponent } from '../components/app.about/app.about.component';
+import { AppExperienceComponent } from '../components/app.experience/app.experience.component';
+import { AppProyectComponent } from '../components/app.proyect/app.proyect.component';
+import { AppSocialMediaComponent } from '../components/app.social-media/app.social-media.component';
 import Sections from '../shared/constants/Sections';
-import { debounceTime, fromEvent } from "rxjs";
 
 @Component({
   selector: 'app-home',
@@ -15,46 +23,51 @@ import { debounceTime, fromEvent } from "rxjs";
     AppProyectComponent,
     AppSocialMediaComponent
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.component.html',
   styleUrl: './home.component.sass'
 })
-export class HomeComponent implements OnInit, AfterViewInit {
+export class HomeComponent implements AfterViewInit {
 
-  @ViewChild(AppAboutComponent, { read: ElementRef }) aboutComponent!: ElementRef;
-  @ViewChild(AppExperienceComponent, { read: ElementRef }) experienceComponent!: ElementRef;
-  @ViewChild(AppProyectComponent, { read: ElementRef }) proyectComponent!: ElementRef;
+  private readonly aboutComponent = viewChild(AppAboutComponent, { read: ElementRef });
+  private readonly projectComponent = viewChild(AppProyectComponent, { read: ElementRef });
+  private readonly experienceComponent = viewChild(AppExperienceComponent, { read: ElementRef });
 
-  visibleSection: string;
+  protected readonly visibleSection = signal<string>(Sections[0].id);
 
   constructor() {
-    this.visibleSection = Sections[0].id;
-  }
-
-  ngOnInit() {
     fromEvent(window, 'scroll')
-      .pipe(debounceTime(100))
+      .pipe(debounceTime(100), takeUntilDestroyed())
       .subscribe(() => this.handleMainContentScroll());
   }
 
-  ngAfterViewInit() {
+  ngAfterViewInit(): void {
     this.detectVisibleSection();
   }
 
-  handleMainContentScroll() {
+  handleMainContentScroll(): void {
     this.detectVisibleSection();
   }
 
-  detectVisibleSection() {
+  detectVisibleSection(): void {
+    const aboutEl = this.aboutComponent()?.nativeElement as HTMLElement | undefined;
+    const projectEl = this.projectComponent()?.nativeElement as HTMLElement | undefined;
+    const experienceEl = this.experienceComponent()?.nativeElement as HTMLElement | undefined;
+
+    if (!aboutEl || !projectEl || !experienceEl) {
+      return;
+    }
+
     const sections = [
-      { rect: this.aboutComponent.nativeElement.getBoundingClientRect(), id: Sections[0].id },
-      { rect: this.proyectComponent.nativeElement.getBoundingClientRect(), id: Sections[1].id },
-      { rect: this.experienceComponent.nativeElement.getBoundingClientRect(), id: Sections[2].id },
+      { rect: aboutEl.getBoundingClientRect(), id: Sections[0].id },
+      { rect: projectEl.getBoundingClientRect(), id: Sections[1].id },
+      { rect: experienceEl.getBoundingClientRect(), id: Sections[2].id },
     ];
 
     const closestSection = sections.reduce((closest, section) =>
       Math.abs(section.rect.top) < Math.abs(closest.rect.top) ? section : closest
     );
 
-    this.visibleSection = closestSection.id;
+    this.visibleSection.set(closestSection.id);
   }
 }

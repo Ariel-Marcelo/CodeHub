@@ -2,19 +2,19 @@
   <div class="sidebar-header">
     <div class="profile-section">
       <img
-        [src]="profile.avatar || './assets/img/image_not_found.jpg'"
-        [alt]="profile.name"
+        [src]="profile().avatar || './assets/img/image_not_found.jpg'"
+        [alt]="profile().name"
         class="profile-image"
         onerror="this.src='./assets/img/image_not_found.jpg'"
       />
-      <h1>{{ profile.name }}</h1>
-      @if (profile.role) {
-        <p>{{ profile.role }}</p>
+      <h1>{{ profile().name }}</h1>
+      @if (profile().role) {
+        <p>{{ profile().role }}</p>
       }
     </div>
 
     <div class="social-links">
-      @for (link of socialLinks; track link.url) {
+      @for (link of socialLinks(); track link.url) {
         <a
           [href]="link.url"
           target="_blank"
@@ -25,10 +25,10 @@
     </div>
 
     <nav class="nav-links">
-      @for (section of Sections; track section.id) {
+      @for (section of sections; track section.id) {
         <div
           class="nav-item"
-          [class.active]="currentSection === section.id">
+          [class.active]="currentSection() === section.id">
           <a [href]="'#' + section.id">{{ section.name }}</a>
         </div>
       }
